@@ -1,0 +1,612 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# PHP Controller Conventions - Laravel API Controllers
+
+This document outlines the conventions, patterns, and best practices for PHP controllers in Laravel API applications, based on the AdminController.php analysis.
+
+## 🏗️ File Structure & Naming
+
+### File Organization
+```
+app/Http/Controllers/
+├── Api/                    # API controllers
+│   ├── AdminController.php
+│   ├── UserController.php
+│   └── BaseController.php
+├── Admin/                  # Admin-specific controllers
+└── Web/                    # Web controllers
+```
+
+### Naming Conventions
+- **File Names**: PascalCase with "Controller" suffix
+- **Class Names**: PascalCase with "Controller" suffix
+- **Method Names**: camelCase, descriptive action names
+- **Namespace**: `App\Http\Controllers\Api` for API controllers
+
+## 📝 Class Structure
+
+### Basic Controller Template
+```php
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Models\User;
+use App\Models\Business;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
+use Illuminate\Support\Str;
+
+class AdminController extends BaseController
+{
+    /**
+     * Method description.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function methodName(Request $request, $id = null)
+    {
+        // Implementation
+    }
+}
+```
+
+### Required Elements
+1. **Namespace**: Always use proper namespace
+2. **Imports**: Group imports by type (Models, Facades, etc.)
+3. **Inheritance**: Extend BaseController for API responses
+4. **PHPDoc**: Comprehensive documentation for all methods
+
+## 🔧 Method Patterns
+
+### 1. Dashboard/Statistics Methods
+```php
+/**
+ * Get system overview statistics.
+ *
+ * @return \Illuminate\Http\JsonResponse
+ */
+public function dashboard()
+{
+    try {
+        $stats = [
+            'users' => [
+                'total' => User::count(),
+                'active' => User::where('status', 'active')->count(),
+                'new_today' => User::whereDate('created_at', today())->count(),
+            ],
+            // More statistics...
+        ];
+
+        return $this->sendResponse($stats, 'Dashboard statistics retrieved successfully');
+    } catch (\Exception $e) {
+        return $this->sendError('Error retrieving dashboard statistics: ' . $e->getMessage());
+    }
+}
+```
+
+**Conventions:**
+- Use descriptive method names (dashboard, statistics, overview)
+- Return structured data arrays
+- Include try-catch error handling
+- Use consistent success/error message format
+
+### 2. List/Index Methods with Filtering
+```php
+/**
+ * List all users with filtering and pagination.
+ *
+ * @param  \Illuminate\Http\Request  $request
+ * @return \Illuminate\Http\JsonResponse
+ */
+public function users(Request $request)
+{
+    $query = User::query();
+
+    // Apply filters
+    if ($request->has('status')) {
+        $query->where('status', $request->status);
+    }
+
+    if ($request->has('search')) {
+        $search = $request->search;
+        $query->where(function ($q) use ($search) {
+            $q->where('name', 'like', "%{$search}%")
+              ->orWhere('email', 'like', "%{$search}%")
+              ->orWhere('phone', 'like', "%{$search}%");
+        });
+    }
+
+    // Apply sorting
+    $sortField = $request->get('sort_by', 'created_at');
+    $sortDirection = $request->get('sort_direction', 'desc');
+    $query->orderBy($sortField, $sortDirection);
+
+    // Paginate results
+    $perPage = $request->get('per_page', 15);
+    $users = $query->paginate($perPage);
+
+    return $this->sendResponse($users, 'Users retrieved successfully');
+}
+```
+
+**Conventions:**
+- Start with `$query = Model::query()`
+- Apply filters using `$request->has()` checks
+- Use closure for complex search queries
+- Implement sorting with default values
+- Always paginate results (default 15 per page)
+- Use consistent response format
+
+### 3. Create Methods
+```php
+/**
+ * Create a new user.
+ *
+ * @param  \Illuminate\Http\Request  $request
+ * @return \Illuminate\Http\JsonResponse
+ */
+public function createUser(Request $request)
+{
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|string|email|max:255|unique:users',
+        'phone' => 'required|string|max:20|unique:users',
+        'password' => 'required|string|min:8',
+        'role' => ['required', Rule::in(['user', 'admin', 'super_admin'])],
+        'status' => ['required', Rule::in(['active', 'inactive', 'suspended'])],
+    ]);
+
+    try {
+        DB::beginTransaction();
+
+        $user = User::create([
+            'uuid' => Str::uuid(),
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'password' => Hash::make($request->password),
+            'role' => $request->role,
+            'status' => $request->status,
+        ]);
+
+        // Create related records
+        $user->wallets()->create([
+            'uuid' => Str::uuid(),
+            'type' => 'personal',
+            'balance' => 0,
+            'currency' => 'USD',
+            'status' => 'active',
+        ]);
+
+        DB::commit();
+
+        return $this->sendResponse($user, 'User created successfully');
+    } catch (\Exception $e) {
+        DB::rollBack();
+        return $this->sendError('Error creating user: ' . $e->getMessage());
+    }
+}
+```
+
+**Conventions:**
+- Always validate input data first
+- Use database transactions for data integrity
+- Generate UUIDs for new records
+- Hash passwords using `Hash::make()`
+- Create related records within transaction
+- Use descriptive error messages
+- Always rollback on exceptions
+
+### 4. Update Methods
+```php
+/**
+ * Update user details.
+ *
+ * @param  \Illuminate\Http\Request  $request
+ * @param  int  $id
+ * @return \Illuminate\Http\JsonResponse
+ */
+public function updateUser(Request $request, $id)
+{
+    $user = User::findOrFail($id);
+
+    $request->validate([
+        'name' => 'sometimes|required|string|max:255',
+        'email' => ['sometimes', 'required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($id)],
+        'phone' => ['sometimes', 'required', 'string', 'max:20', Rule::unique('users')->ignore($id)],
+        'role' => ['sometimes', 'required', Rule::in(['user', 'admin', 'super_admin'])],
+        'status' => ['sometimes', 'required', Rule::in(['active', 'inactive', 'suspended'])],
+    ]);
+
+    try {
+        DB::beginTransaction();
+
+        $user->update($request->only(['name', 'email', 'phone', 'role', 'status']));
+
+        DB::commit();
+
+        return $this->sendResponse($user, 'User updated successfully');
+    } catch (\Exception $e) {
+        DB::rollBack();
+        return $this->sendError('Error updating user: ' . $e->getMessage());
+    }
+}
+```
+
+**Conventions:**
+- Use `findOrFail()` to get model instance
+- Use `sometimes` validation for optional fields
+- Use `Rule::unique()->ignore($id)` for unique constraints
+- Use `$request->only()` to limit updateable fields
+- Wrap in transaction for data integrity
+
+### 5. Delete Methods
+```php
+/**
+ * Delete a user.
+ *
+ * @param  int  $id
+ * @return \Illuminate\Http\JsonResponse
+ */
+public function deleteUser($id)
+{
+    $user = User::findOrFail($id);
+
+    try {
+        DB::beginTransaction();
+
+        // Check business rules before deletion
+        if ($user->businesses()->where('status', 'active')->exists()) {
+            return $this->sendError('Cannot delete user with active businesses');
+        }
+
+        if ($user->wallets()->where('status', 'active')->where('balance', '>', 0)->exists()) {
+            return $this->sendError('Cannot delete user with active wallets containing balance');
+        }
+
+        $user->delete();
+
+        DB::commit();
+
+        return $this->sendResponse(null, 'User deleted successfully');
+    } catch (\Exception $e) {
+        DB::rollBack();
+        return $this->sendError('Error deleting user: ' . $e->getMessage());
+    }
+}
+```
+
+**Conventions:**
+- Check business rules before deletion
+- Use descriptive error messages for validation failures
+- Return `null` for successful deletions
+- Always use transactions for data integrity
+
+### 6. Log/Activity Methods
+```php
+/**
+ * Get system logs.
+ *
+ * @param  \Illuminate\Http\Request  $request
+ * @return \Illuminate\Http\JsonResponse
+ */
+public function logs(Request $request)
+{
+    $query = DB::table('activity_log');
+
+    // Apply filters
+    if ($request->has('type')) {
+        $query->where('type', $request->type);
+    }
+
+    if ($request->has('user_id')) {
+        $query->where('user_id', $request->user_id);
+    }
+
+    if ($request->has('date_from')) {
+        $query->whereDate('created_at', '>=', $request->date_from);
+    }
+
+    if ($request->has('date_to')) {
+        $query->whereDate('created_at', '<=', $request->date_to);
+    }
+
+    // Apply sorting
+    $sortField = $request->get('sort_by', 'created_at');
+    $sortDirection = $request->get('sort_direction', 'desc');
+    $query->orderBy($sortField, $sortDirection);
+
+    // Paginate results
+    $perPage = $request->get('per_page', 15);
+    $logs = $query->paginate($perPage);
+
+    return $this->sendResponse($logs, 'System logs retrieved successfully');
+}
+```
+
+**Conventions:**
+- Use `DB::table()` for log queries
+- Implement date range filtering
+- Use consistent sorting and pagination
+- Apply filters conditionally
+
+### 7. Settings/Configuration Methods
+```php
+/**
+ * Get system settings.
+ *
+ * @return \Illuminate\Http\JsonResponse
+ */
+public function settings()
+{
+    $settings = [
+        'commission_rates' => [
+            'level_1' => 0.05,
+            'level_2' => 0.03,
+            'level_3' => 0.02,
+        ],
+        'transaction_limits' => [
+            'min_amount' => 1,
+            'max_amount' => 10000,
+        ],
+        'system_currencies' => ['USD', 'EUR', 'GBP'],
+        'maintenance_mode' => false,
+    ];
+
+    return $this->sendResponse($settings, 'System settings retrieved successfully');
+}
+
+/**
+ * Update system settings.
+ *
+ * @param  \Illuminate\Http\Request  $request
+ * @return \Illuminate\Http\JsonResponse
+ */
+public function updateSettings(Request $request)
+{
+    $request->validate([
+        'commission_rates' => 'sometimes|array',
+        'commission_rates.level_1' => 'sometimes|numeric|min:0|max:1',
+        'commission_rates.level_2' => 'sometimes|numeric|min:0|max:1',
+        'commission_rates.level_3' => 'sometimes|numeric|min:0|max:1',
+        'transaction_limits' => 'sometimes|array',
+        'transaction_limits.min_amount' => 'sometimes|numeric|min:0',
+        'transaction_limits.max_amount' => 'sometimes|numeric|min:0',
+        'system_currencies' => 'sometimes|array',
+        'maintenance_mode' => 'sometimes|boolean',
+    ]);
+
+    try {
+        // Update settings in database or cache
+        // Implementation depends on your settings storage method
+
+        return $this->sendResponse(null, 'System settings updated successfully');
+    } catch (\Exception $e) {
+        return $this->sendError('Error updating system settings: ' . $e->getMessage());
+    }
+}
+```
+
+**Conventions:**
+- Return structured configuration arrays
+- Use nested validation for complex settings
+- Implement both get and update methods
+- Use descriptive setting names
+
+## 🔒 Validation Patterns
+
+### Standard Validation Rules
+```php
+$request->validate([
+    // Required fields
+    'name' => 'required|string|max:255',
+    'email' => 'required|string|email|max:255|unique:users',
+    'phone' => 'required|string|max:20|unique:users',
+    'password' => 'required|string|min:8',
+    
+    // Enumerated values
+    'role' => ['required', Rule::in(['user', 'admin', 'super_admin'])],
+    'status' => ['required', Rule::in(['active', 'inactive', 'suspended'])],
+    
+    // Optional fields
+    'description' => 'sometimes|nullable|string|max:1000',
+    
+    // Nested validation
+    'settings' => 'sometimes|array',
+    'settings.notifications' => 'sometimes|boolean',
+]);
+```
+
+### Update Validation Patterns
+```php
+// For updates, use 'sometimes' and ignore current record
+$request->validate([
+    'email' => ['sometimes', 'required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($id)],
+    'phone' => ['sometimes', 'required', 'string', 'max:20', Rule::unique('users')->ignore($id)],
+]);
+```
+
+## 🗄️ Database Patterns
+
+### Query Building
+```php
+// Start with query builder
+$query = Model::query();
+
+// Apply filters conditionally
+if ($request->has('status')) {
+    $query->where('status', $request->status);
+}
+
+// Complex search queries
+if ($request->has('search')) {
+    $search = $request->search;
+    $query->where(function ($q) use ($search) {
+        $q->where('name', 'like', "%{$search}%")
+          ->orWhere('email', 'like', "%{$search}%");
+    });
+}
+
+// Sorting with defaults
+$sortField = $request->get('sort_by', 'created_at');
+$sortDirection = $request->get('sort_direction', 'desc');
+$query->orderBy($sortField, $sortDirection);
+
+// Pagination
+$perPage = $request->get('per_page', 15);
+$results = $query->paginate($perPage);
+```
+
+### Transaction Patterns
+```php
+try {
+    DB::beginTransaction();
+    
+    // Create/update/delete operations
+    $model = Model::create($data);
+    
+    // Related operations
+    $model->related()->create($relatedData);
+    
+    DB::commit();
+    
+    return $this->sendResponse($model, 'Operation successful');
+} catch (\Exception $e) {
+    DB::rollBack();
+    return $this->sendError('Error message: ' . $e->getMessage());
+}
+```
+
+## 📤 Response Patterns
+
+### Success Responses
+```php
+// Return data with message
+return $this->sendResponse($data, 'Operation completed successfully');
+
+// Return null for deletions
+return $this->sendResponse(null, 'Record deleted successfully');
+
+// Return paginated results
+return $this->sendResponse($paginatedData, 'Records retrieved successfully');
+```
+
+### Error Responses
+```php
+// Validation errors
+return $this->sendError('Validation failed', $errors);
+
+// Business rule violations
+return $this->sendError('Cannot delete user with active businesses');
+
+// System errors
+return $this->sendError('Error message: ' . $e->getMessage());
+```
+
+## 🛡️ Error Handling
+
+### Try-Catch Pattern
+```php
+public function methodName(Request $request)
+{
+    try {
+        // Main logic here
+        return $this->sendResponse($data, 'Success message');
+    } catch (\Exception $e) {
+        return $this->sendError('Error message: ' . $e->getMessage());
+    }
+}
+```
+
+### Business Rule Validation
+```php
+// Check before operations
+if ($user->businesses()->where('status', 'active')->exists()) {
+    return $this->sendError('Cannot delete user with active businesses');
+}
+
+// Validate relationships
+if ($user->wallets()->where('status', 'active')->where('balance', '>', 0)->exists()) {
+    return $this->sendError('Cannot delete user with active wallets containing balance');
+}
+```
+
+## 📚 Documentation Standards
+
+### PHPDoc Comments
+```php
+/**
+ * Method description.
+ *
+ * @param  \Illuminate\Http\Request  $request
+ * @param  int  $id
+ * @return \Illuminate\Http\JsonResponse
+ */
+public function methodName(Request $request, $id = null)
+{
+    // Implementation
+}
+```
+
+### Inline Comments
+```php
+// Apply filters
+if ($request->has('status')) {
+    $query->where('status', $request->status);
+}
+
+// Create related records
+$user->wallets()->create([
+    'uuid' => Str::uuid(),
+    'type' => 'personal',
+    'balance' => 0,
+    'currency' => 'USD',
+    'status' => 'active',
+]);
+
+// Check business rules before deletion
+if ($user->businesses()->where('status', 'active')->exists()) {
+    return $this->sendError('Cannot delete user with active businesses');
+}
+```
+
+## 🎯 Best Practices
+
+### Code Organization
+1. **Group related methods** together (CRUD operations)
+2. **Use consistent naming** for similar operations
+3. **Implement proper validation** for all inputs
+4. **Use transactions** for data integrity
+5. **Handle errors gracefully** with try-catch blocks
+
+### Performance
+1. **Use query builders** for complex queries
+2. **Implement pagination** for large datasets
+3. **Use eager loading** to avoid N+1 queries
+4. **Cache frequently accessed data**
+5. **Use database indexes** for search fields
+
+### Security
+1. **Validate all inputs** thoroughly
+2. **Use proper authentication** and authorization
+3. **Sanitize user inputs** before database operations
+4. **Use parameterized queries** (Laravel handles this)
+5. **Implement rate limiting** for API endpoints
+
+### Maintainability
+1. **Write comprehensive documentation**
+2. **Use consistent coding patterns**
+3. **Implement proper error handling**
+4. **Follow Laravel conventions**
+5. **Write unit tests** for all methods
+
+This controller pattern provides a robust, maintainable, and secure foundation for Laravel API development with consistent error handling, validation, and response formatting.
+

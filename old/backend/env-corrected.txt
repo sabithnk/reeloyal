@@ -1,0 +1,195 @@
+# ===========================================
+# ReeLoyal API - Production Environment
+# Domain: https://reeloyal.com
+# ===========================================
+
+# ===========================================
+# APPLICATION SETTINGS
+# ===========================================
+APP_NAME="ReeLoyal API"
+APP_ENV=production
+APP_KEY=base64:lXP/rcRigzpZuJ6v7Inay0uGyWUXwszp++8RX0pSl28=
+APP_DEBUG=false
+APP_URL=https://reeloyal.com
+
+# ===========================================
+# LOGGING
+# ===========================================
+LOG_CHANNEL=stack
+LOG_DEPRECATIONS_CHANNEL=null
+LOG_LEVEL=error
+
+# ===========================================
+# DATABASE CONFIGURATION
+# ===========================================
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=reeloyal_db
+DB_USERNAME=reeloyal_user
+DB_PASSWORD={WOge+{^L%IxRKMttA
+
+# ===========================================
+# BROADCASTING & CACHE
+# ===========================================
+BROADCAST_DRIVER=log
+CACHE_DRIVER=file
+FILESYSTEM_DISK=public
+QUEUE_CONNECTION=database
+SESSION_DRIVER=file
+SESSION_LIFETIME=120
+
+# ===========================================
+# MEMCACHED (if available)
+# ===========================================
+MEMCACHED_HOST=127.0.0.1
+
+# ===========================================
+# REDIS (if available)
+# ===========================================
+REDIS_HOST=127.0.0.1
+REDIS_PASSWORD=null
+REDIS_PORT=6379
+
+# ===========================================
+# MAIL CONFIGURATION
+# ===========================================
+MAIL_MAILER=smtp
+MAIL_HOST=mail.reeloyal.com
+MAIL_PORT=587
+MAIL_USERNAME=noreply@reeloyal.com
+MAIL_PASSWORD=Ro}eJYUj@$##
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS="noreply@reeloyal.com"
+MAIL_FROM_NAME="${APP_NAME}"
+
+# ===========================================
+# AWS SERVICES (if using)
+# ===========================================
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_DEFAULT_REGION=us-east-1
+AWS_BUCKET=
+AWS_USE_PATH_STYLE_ENDPOINT=false
+
+# ===========================================
+# PUSHER (if using real-time features)
+# ===========================================
+PUSHER_APP_ID=
+PUSHER_APP_KEY=
+PUSHER_APP_SECRET=
+PUSHER_HOST=
+PUSHER_PORT=443
+PUSHER_SCHEME=https
+PUSHER_APP_CLUSTER=mt1
+
+# ===========================================
+# VITE FRONTEND BUILD
+# ===========================================
+VITE_APP_NAME="${APP_NAME}"
+VITE_PUSHER_APP_KEY="${PUSHER_APP_KEY}"
+VITE_PUSHER_HOST="${PUSHER_HOST}"
+VITE_PUSHER_PORT="${PUSHER_PORT}"
+VITE_PUSHER_SCHEME="${PUSHER_SCHEME}"
+VITE_PUSHER_APP_CLUSTER="${PUSHER_APP_CLUSTER}"
+
+# ===========================================
+# JWT AUTHENTICATION
+# ===========================================
+JWT_SECRET=af46973f6f9f2d47f1002a1a03b14574b7afb2a49f91ae3b660fb5981cf7fa88
+JWT_TTL=60
+JWT_REFRESH_TTL=20160
+
+# ===========================================
+# LARAVEL SANCTUM
+# ===========================================
+SANCTUM_STATEFUL_DOMAINS=reeloyal.com,www.reeloyal.com,localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,::1
+
+# ===========================================
+# CORS CONFIGURATION
+# ===========================================
+CORS_ALLOWED_ORIGINS=https://reeloyal.com,https://www.reeloyal.com,http://localhost:3000,http://localhost:8080
+
+# ===========================================
+# FILE STORAGE
+# ===========================================
+FILESYSTEM_DISK=public
+STORAGE_URL=https://reeloyal.com/storage
+
+# ===========================================
+# SESSION CONFIGURATION
+# ===========================================
+SESSION_DOMAIN=.reeloyal.com
+SESSION_SECURE_COOKIE=true
+SESSION_HTTP_ONLY=true
+SESSION_SAME_SITE=lax
+
+# ===========================================
+# SECURITY SETTINGS
+# ===========================================
+# Rate limiting
+RATE_LIMIT_REQUESTS=60
+RATE_LIMIT_MINUTES=1
+
+# API Security
+API_THROTTLE_REQUESTS=100
+API_THROTTLE_MINUTES=1
+
+# ===========================================
+# MONITORING & ANALYTICS
+# ===========================================
+# Error tracking (if using services like Sentry)
+SENTRY_LARAVEL_DSN=
+SENTRY_TRACES_SAMPLE_RATE=1.0
+
+# ===========================================
+# PAYMENT GATEWAYS (if applicable)
+# ===========================================
+# Stripe
+STRIPE_KEY=
+STRIPE_SECRET=
+STRIPE_WEBHOOK_SECRET=
+
+# PayPal
+PAYPAL_CLIENT_ID=
+PAYPAL_CLIENT_SECRET=
+PAYPAL_MODE=live
+
+# ===========================================
+# THIRD-PARTY SERVICES
+# ===========================================
+# Google Services
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI=https://reeloyal.com/auth/google/callback
+
+# Facebook
+FACEBOOK_CLIENT_ID=
+FACEBOOK_CLIENT_SECRET=
+FACEBOOK_REDIRECT_URI=https://reeloyal.com/auth/facebook/callback
+
+# ===========================================
+# NOTIFICATION SERVICES
+# ===========================================
+# Firebase (for push notifications)
+FIREBASE_CREDENTIALS=
+FIREBASE_DATABASE_URL=
+
+# Twilio (for SMS)
+TWILIO_SID=
+TWILIO_TOKEN=
+TWILIO_FROM=
+
+# ===========================================
+# CACHE & PERFORMANCE
+# ===========================================
+# Redis for caching (if available)
+REDIS_CACHE_HOST=127.0.0.1
+REDIS_CACHE_PASSWORD=null
+REDIS_CACHE_PORT=6379
+
+# ===========================================
+# BACKUP CONFIGURATION
+# ===========================================
+BACKUP_DISK=local
+BACKUP_NOTIFICATIONS_MAIL=admin@reeloyal.com 

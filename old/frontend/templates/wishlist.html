@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - eMart</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/wishlist.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <a href="/" class="logo">eMart</a>
+                <div class="nav-links">
+                    <a href="/stores">Stores</a>
+                    <a href="/products">Products</a>
+                    <a href="/cart">Cart</a>
+                    <a href="/orders">Orders</a>
+                    <a href="/login" class="login-btn">Login</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="wishlist-header">
+                <h1>My Wishlist</h1>
+                <div class="wishlist-summary">
+                    <span id="wishlistCount">0 items</span>
+                </div>
+            </div>
+
+            <div class="wishlist-filters">
+                <div class="filter-group">
+                    <label>Sort by:</label>
+                    <select id="sortFilter">
+                        <option value="latest">Recently Added</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="name_asc">Name: A to Z</option>
+                        <option value="name_desc">Name: Z to A</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="wishlist-container" id="wishlistContainer">
+                <!-- Wishlist items will be loaded here -->
+            </div>
+
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be loaded here -->
+            </div>
+
+            <div class="empty-wishlist" id="emptyWishlist" style="display: none;">
+                <div class="empty-state">
+                    <img src="../assets/empty-wishlist.svg" alt="Empty Wishlist">
+                    <h2>Your wishlist is empty</h2>
+                    <p>Save items you like by clicking the heart icon on any product.</p>
+                    <a href="/products" class="browse-products">Browse Products</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About eMart</h3>
+                <p>Your one-stop marketplace for all your shopping needs.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/terms">Terms & Conditions</a></li>
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@emart.com</p>
+                <p>Phone: +1 234 567 890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 eMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/wishlist.js"></script>
+</body>
+</html> 

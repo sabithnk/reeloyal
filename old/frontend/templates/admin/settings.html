@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Settings - Reeloyal Admin</title>
+    <link rel="stylesheet" href="/css/admin/dashboard.css">
+    <link rel="stylesheet" href="/css/admin/settings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CodeMirror for email templates -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/htmlmixed/htmlmixed.min.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="/images/logo.png" alt="Reeloyal eMart" class="logo">
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="/admin/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="/admin/users"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="/admin/businesses"><i class="fas fa-store"></i> Businesses</a></li>
+                    <li><a href="/admin/chapters"><i class="fas fa-layer-group"></i> Chapters</a></li>
+                    <li><a href="/admin/transactions"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+                    <li><a href="/admin/reports"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li class="active"><a href="/admin/settings"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <nav class="top-nav">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search settings...">
+                </div>
+                <div class="user-menu">
+                    <span class="user-name">Admin User</span>
+                    <img src="/images/avatar.png" alt="User Avatar" class="avatar">
+                </div>
+            </nav>
+
+            <!-- Settings Content -->
+            <div class="settings-content">
+                <div class="page-header">
+                    <h1>System Settings</h1>
+                    <div class="header-actions">
+                        <button class="btn-secondary" id="resetSettingsBtn">
+                            <i class="fas fa-undo"></i>
+                            Reset to Default
+                        </button>
+                        <button class="btn-primary" id="saveSettingsBtn">
+                            <i class="fas fa-save"></i>
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Settings Navigation -->
+                <div class="settings-nav">
+                    <button class="nav-item active" data-section="general">
+                        <i class="fas fa-cog"></i>
+                        General
+                    </button>
+                    <button class="nav-item" data-section="roles">
+                        <i class="fas fa-users-cog"></i>
+                        Roles & Permissions
+                    </button>
+                    <button class="nav-item" data-section="email">
+                        <i class="fas fa-envelope"></i>
+                        Email Templates
+                    </button>
+                    <button class="nav-item" data-section="api">
+                        <i class="fas fa-code"></i>
+                        API Settings
+                    </button>
+                    <button class="nav-item" data-section="integrations">
+                        <i class="fas fa-plug"></i>
+                        Integrations
+                    </button>
+                </div>
+
+                <!-- Settings Sections -->
+                <div class="settings-sections">
+                    <!-- General Settings -->
+                    <section id="general" class="settings-section active">
+                        <div class="section-header">
+                            <h2>General Settings</h2>
+                            <p>Configure basic system settings and preferences</p>
+                        </div>
+
+                        <form id="generalSettingsForm" class="settings-form">
+                            <div class="form-group">
+                                <label for="siteName">Site Name</label>
+                                <input type="text" id="siteName" name="site_name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="siteUrl">Site URL</label>
+                                <input type="url" id="siteUrl" name="site_url" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="timezone">Timezone</label>
+                                <select id="timezone" name="timezone" required>
+                                    <!-- Will be populated dynamically -->
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dateFormat">Date Format</label>
+                                <select id="dateFormat" name="date_format" required>
+                                    <option value="Y-m-d">YYYY-MM-DD</option>
+                                    <option value="d/m/Y">DD/MM/YYYY</option>
+                                    <option value="m/d/Y">MM/DD/YYYY</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="currency">Default Currency</label>
+                                <select id="currency" name="currency" required>
+                                    <option value="USD">USD ($)</option>
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="GBP">GBP (£)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="maintenanceMode">Maintenance Mode</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="maintenanceMode" name="maintenance_mode">
+                                    <label for="maintenanceMode"></label>
+                                </div>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Roles & Permissions -->
+                    <section id="roles" class="settings-section">
+                        <div class="section-header">
+                            <h2>Roles & Permissions</h2>
+                            <p>Manage user roles and their permissions</p>
+                        </div>
+
+                        <div class="roles-container">
+                            <div class="roles-list">
+                                <div class="roles-header">
+                                    <h3>Roles</h3>
+                                    <button class="btn-secondary" id="addRoleBtn">
+                                        <i class="fas fa-plus"></i>
+                                        Add Role
+                                    </button>
+                                </div>
+                                <div class="roles-table">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Role</th>
+                                                <th>Users</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="rolesTableBody">
+                                            <!-- Will be populated dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="permissions-container">
+                                <h3>Permissions</h3>
+                                <div class="permissions-grid" id="permissionsGrid">
+                                    <!-- Will be populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Email Templates -->
+                    <section id="email" class="settings-section">
+                        <div class="section-header">
+                            <h2>Email Templates</h2>
+                            <p>Customize system email templates</p>
+                        </div>
+
+                        <div class="email-templates">
+                            <div class="templates-list">
+                                <div class="search-box">
+                                    <input type="text" id="templateSearch" placeholder="Search templates...">
+                                </div>
+                                <div class="templates-table">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Template</th>
+                                                <th>Subject</th>
+                                                <th>Last Modified</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="templatesTableBody">
+                                            <!-- Will be populated dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="template-editor">
+                                <div class="editor-header">
+                                    <h3 id="currentTemplateName">Select a template</h3>
+                                    <div class="editor-actions">
+                                        <button class="btn-secondary" id="previewTemplateBtn">
+                                            <i class="fas fa-eye"></i>
+                                            Preview
+                                        </button>
+                                        <button class="btn-secondary" id="resetTemplateBtn">
+                                            <i class="fas fa-undo"></i>
+                                            Reset
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="editor-content">
+                                    <div class="form-group">
+                                        <label for="templateSubject">Subject</label>
+                                        <input type="text" id="templateSubject" name="subject">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="templateContent">Content</label>
+                                        <textarea id="templateContent" name="content"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- API Settings -->
+                    <section id="api" class="settings-section">
+                        <div class="section-header">
+                            <h2>API Settings</h2>
+                            <p>Configure API access and security settings</p>
+                        </div>
+
+                        <form id="apiSettingsForm" class="settings-form">
+                            <div class="form-group">
+                                <label for="apiKey">API Key</label>
+                                <div class="input-group">
+                                    <input type="text" id="apiKey" name="api_key" readonly>
+                                    <button type="button" class="btn-secondary" id="regenerateApiKeyBtn">
+                                        <i class="fas fa-sync"></i>
+                                        Regenerate
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="apiSecret">API Secret</label>
+                                <div class="input-group">
+                                    <input type="password" id="apiSecret" name="api_secret" readonly>
+                                    <button type="button" class="btn-secondary" id="regenerateApiSecretBtn">
+                                        <i class="fas fa-sync"></i>
+                                        Regenerate
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="apiRateLimit">Rate Limit (requests per minute)</label>
+                                <input type="number" id="apiRateLimit" name="api_rate_limit" min="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="apiTimeout">Request Timeout (seconds)</label>
+                                <input type="number" id="apiTimeout" name="api_timeout" min="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Allowed IP Addresses</label>
+                                <div class="ip-list" id="allowedIps">
+                                    <!-- Will be populated dynamically -->
+                                </div>
+                                <button type="button" class="btn-secondary" id="addIpBtn">
+                                    <i class="fas fa-plus"></i>
+                                    Add IP
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Integrations -->
+                    <section id="integrations" class="settings-section">
+                        <div class="section-header">
+                            <h2>Integrations</h2>
+                            <p>Configure third-party service integrations</p>
+                        </div>
+
+                        <div class="integrations-grid">
+                            <!-- Payment Gateway -->
+                            <div class="integration-card">
+                                <div class="integration-header">
+                                    <img src="/images/payment-gateway.png" alt="Payment Gateway">
+                                    <h3>Payment Gateway</h3>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="paymentGatewayEnabled" name="payment_gateway_enabled">
+                                        <label for="paymentGatewayEnabled"></label>
+                                    </div>
+                                </div>
+                                <div class="integration-content">
+                                    <div class="form-group">
+                                        <label for="paymentGatewayKey">API Key</label>
+                                        <input type="text" id="paymentGatewayKey" name="payment_gateway_key">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="paymentGatewaySecret">Secret Key</label>
+                                        <input type="password" id="paymentGatewaySecret" name="payment_gateway_secret">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Email Service -->
+                            <div class="integration-card">
+                                <div class="integration-header">
+                                    <img src="/images/email-service.png" alt="Email Service">
+                                    <h3>Email Service</h3>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="emailServiceEnabled" name="email_service_enabled">
+                                        <label for="emailServiceEnabled"></label>
+                                    </div>
+                                </div>
+                                <div class="integration-content">
+                                    <div class="form-group">
+                                        <label for="emailServiceKey">API Key</label>
+                                        <input type="text" id="emailServiceKey" name="email_service_key">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="emailServiceDomain">Domain</label>
+                                        <input type="text" id="emailServiceDomain" name="email_service_domain">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SMS Gateway -->
+                            <div class="integration-card">
+                                <div class="integration-header">
+                                    <img src="/images/sms-gateway.png" alt="SMS Gateway">
+                                    <h3>SMS Gateway</h3>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="smsGatewayEnabled" name="sms_gateway_enabled">
+                                        <label for="smsGatewayEnabled"></label>
+                                    </div>
+                                </div>
+                                <div class="integration-content">
+                                    <div class="form-group">
+                                        <label for="smsGatewayKey">API Key</label>
+                                        <input type="text" id="smsGatewayKey" name="sms_gateway_key">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="smsGatewaySender">Sender ID</label>
+                                        <input type="text" id="smsGatewaySender" name="sms_gateway_sender">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Role Modal -->
+    <div class="modal" id="roleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add/Edit Role</h2>
+                <button class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="roleForm">
+                <div class="form-group">
+                    <label for="roleName">Role Name</label>
+                    <input type="text" id="roleName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="roleDescription">Description</label>
+                    <textarea id="roleDescription" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelRoleBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Role</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- IP Address Modal -->
+    <div class="modal" id="ipModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add IP Address</h2>
+                <button class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="ipForm">
+                <div class="form-group">
+                    <label for="ipAddress">IP Address</label>
+                    <input type="text" id="ipAddress" name="ip_address" required
+                           pattern="^(\d{1,3}\.){3}\d{1,3}$"
+                           placeholder="e.g., 192.168.1.1">
+                </div>
+                <div class="form-group">
+                    <label for="ipDescription">Description</label>
+                    <input type="text" id="ipDescription" name="description"
+                           placeholder="e.g., Office Network">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelIpBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Add IP</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/admin/settings.js"></script>
+</body>
+</html> 

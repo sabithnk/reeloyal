@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - eMart</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="/">eMart</a>
+            </div>
+            <div class="nav-links">
+                <a href="/stores">Stores</a>
+                <a href="/products">Products</a>
+                <a href="/cart">Cart</a>
+                <a href="/orders">Orders</a>
+                <a href="/login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="search-page">
+        <div class="search-header">
+            <form class="search-form">
+                <input type="text" id="search-box" placeholder="Search products..." required>
+                <button type="submit">Search</button>
+            </form>
+            <div class="search-sort">
+                <label for="sort-by">Sort by:</label>
+                <select id="sort-by">
+                    <option value="relevance">Relevance</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="rating">Rating</option>
+                    <option value="newest">Newest</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="search-content">
+            <aside class="filters-sidebar">
+                <div id="filters">
+                    <!-- Filters will be dynamically populated by search.js -->
+                </div>
+            </aside>
+
+            <section class="search-results">
+                <div id="search-results" class="product-grid">
+                    <!-- Search results will be dynamically populated by search.js -->
+                </div>
+
+                <div id="search-pagination" class="pagination">
+                    <!-- Pagination will be dynamically populated by search.js -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>eMart is your one-stop marketplace for all your shopping needs.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/terms">Terms & Conditions</a></li>
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@emart.com</p>
+                <p>Phone: (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 eMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/search.js"></script>
+</body>
+</html> 

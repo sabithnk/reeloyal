@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store - Reeloyal eMart</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="/">Reeloyal eMart</a>
+            </div>
+            <div class="nav-links">
+                <a href="/stores">Stores</a>
+                <a href="/products">Products</a>
+                <a href="/cart">Cart</a>
+                <a href="/orders">Orders</a>
+                <a href="/login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="store-header">
+            <div class="store-info">
+                <img src="" alt="Store Logo" id="store-logo">
+                <h1 id="store-name"></h1>
+                <p id="store-description"></p>
+                <div class="store-meta">
+                    <span id="store-rating"></span>
+                    <span id="store-address"></span>
+                    <span id="store-phone"></span>
+                    <span id="store-email"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="store-products">
+            <h2>Products</h2>
+            <div class="product-filters">
+                <select id="sort-by">
+                    <option value="newest">Newest</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Rating</option>
+                </select>
+                <div class="search-box">
+                    <input type="text" id="search-products" placeholder="Search products...">
+                </div>
+            </div>
+            <div class="product-grid" id="store-products">
+                <!-- Products will be loaded here -->
+            </div>
+            <div class="pagination" id="products-pagination">
+                <!-- Pagination will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Reeloyal eMart is your trusted online marketplace.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/terms">Terms</a></li>
+                    <li><a href="/privacy">Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@reeloyal.com</p>
+                <p>Phone: +1 234 567 890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Reeloyal eMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/store.js"></script>
+</body>
+</html> 

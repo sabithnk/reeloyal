@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coupons - eMart</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/coupons.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-left">
+                <a href="/" class="logo">eMart</a>
+                <a href="/stores">Stores</a>
+                <a href="/products">Products</a>
+            </div>
+            <div class="nav-right">
+                <a href="/cart" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="/orders">Orders</a>
+                <a href="/wishlist" class="wishlist-link">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <a href="/notifications" class="notifications-link">
+                    <i class="fas fa-bell"></i>
+                    <span class="notifications-count">0</span>
+                </a>
+                <a href="/login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="coupons-container">
+            <div class="coupons-header">
+                <h1>Coupons</h1>
+                <button id="createCoupon" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Create Coupon
+                </button>
+            </div>
+
+            <div class="coupons-filters">
+                <div class="search-box">
+                    <input type="text" id="searchCoupon" placeholder="Search coupons...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="expired">Expired</button>
+                </div>
+                <div class="filter-group">
+                    <button class="filter-btn" data-type="percentage">Percentage</button>
+                    <button class="filter-btn" data-type="fixed">Fixed</button>
+                </div>
+            </div>
+
+            <div class="coupons-list">
+                <!-- Coupons will be loaded here -->
+            </div>
+
+            <div class="coupons-empty" style="display: none;">
+                <i class="fas fa-ticket-alt"></i>
+                <h2>No Coupons Found</h2>
+                <p>There are no coupons matching your criteria.</p>
+            </div>
+
+            <div class="pagination">
+                <!-- Pagination will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Create/Edit Coupon Modal -->
+        <div id="couponModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Create Coupon</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <form id="couponForm">
+                    <div class="form-group">
+                        <label for="code">Coupon Code</label>
+                        <input type="text" id="code" name="code" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Discount Type</label>
+                        <select id="type" name="type" required>
+                            <option value="percentage">Percentage</option>
+                            <option value="fixed">Fixed Amount</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="value">Value</label>
+                        <input type="number" id="value" name="value" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="min_order_amount">Minimum Order Amount</label>
+                        <input type="number" id="min_order_amount" name="min_order_amount" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="max_discount">Maximum Discount</label>
+                        <input type="number" id="max_discount" name="max_discount" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="usage_limit">Usage Limit</label>
+                        <input type="number" id="usage_limit" name="usage_limit" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="starts_at">Start Date</label>
+                        <input type="datetime-local" id="starts_at" name="starts_at">
+                    </div>
+                    <div class="form-group">
+                        <label for="expires_at">Expiry Date</label>
+                        <input type="datetime-local" id="expires_at" name="expires_at">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="is_active" name="is_active" checked>
+                            Active
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About eMart</h3>
+                <p>Your one-stop marketplace for all your shopping needs.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/terms">Terms & Conditions</a></li>
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@emart.com</p>
+                <p>Phone: +1 234 567 890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 eMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit.js"></script>
+    <script src="../js/coupons.js"></script>
+</body>
+</html> 

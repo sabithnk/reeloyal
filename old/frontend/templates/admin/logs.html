@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Logs - Reeloyal Admin</title>
+    <link rel="stylesheet" href="/css/admin/dashboard.css">
+    <link rel="stylesheet" href="/css/admin/logs.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar (Same as dashboard.html) -->
+        <aside class="sidebar">
+            <!-- Sidebar content from dashboard.html -->
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation (Same as dashboard.html) -->
+            <header class="top-nav">
+                <!-- Top nav content from dashboard.html -->
+            </header>
+
+            <!-- Logs Content -->
+            <div class="logs-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>System Logs</h1>
+                    <div class="header-actions">
+                        <button class="btn-secondary" id="exportLogsBtn">
+                            <i class="fas fa-download"></i>
+                            Export Logs
+                        </button>
+                        <button class="btn-secondary" id="clearLogsBtn">
+                            <i class="fas fa-trash"></i>
+                            Clear Logs
+                        </button>
+                        <button class="btn-primary" id="refreshLogsBtn">
+                            <i class="fas fa-sync"></i>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Log Types Navigation -->
+                <div class="log-types">
+                    <button class="log-type active" data-type="activity">
+                        <i class="fas fa-history"></i>
+                        Activity Logs
+                    </button>
+                    <button class="log-type" data-type="error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Error Logs
+                    </button>
+                    <button class="log-type" data-type="api">
+                        <i class="fas fa-code"></i>
+                        API Logs
+                    </button>
+                    <button class="log-type" data-type="user">
+                        <i class="fas fa-user"></i>
+                        User Action Logs
+                    </button>
+                </div>
+
+                <!-- Filters Section -->
+                <div class="filters-section">
+                    <div class="search-box">
+                        <input type="text" id="logSearch" placeholder="Search logs...">
+                        <i class="fas fa-search"></i>
+                    </div>
+
+                    <div class="filter-group">
+                        <select id="logLevel">
+                            <option value="">All Levels</option>
+                            <option value="info">Info</option>
+                            <option value="warning">Warning</option>
+                            <option value="error">Error</option>
+                            <option value="critical">Critical</option>
+                        </select>
+
+                        <select id="logSource">
+                            <option value="">All Sources</option>
+                            <option value="system">System</option>
+                            <option value="api">API</option>
+                            <option value="user">User</option>
+                            <option value="database">Database</option>
+                        </select>
+
+                        <div class="date-range">
+                            <input type="date" id="startDate">
+                            <span>to</span>
+                            <input type="date" id="endDate">
+                        </div>
+                    </div>
+
+                    <button class="btn-secondary" id="applyFiltersBtn">
+                        Apply Filters
+                    </button>
+                </div>
+
+                <!-- Logs Table -->
+                <div class="logs-table-container">
+                    <table class="logs-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Level</th>
+                                <th>Source</th>
+                                <th>Message</th>
+                                <th>User</th>
+                                <th>IP Address</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTableBody">
+                            <!-- Will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="btn-secondary" id="prevPageBtn" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                        Previous
+                    </button>
+                    <span id="pageInfo">Page 1 of 1</span>
+                    <button class="btn-secondary" id="nextPageBtn" disabled>
+                        Next
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Log Details Modal -->
+    <div class="modal" id="logDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Log Details</h2>
+                <button class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="log-details">
+                    <div class="detail-group">
+                        <label>Timestamp</label>
+                        <span id="detailTimestamp"></span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Level</label>
+                        <span id="detailLevel"></span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Source</label>
+                        <span id="detailSource"></span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Message</label>
+                        <div id="detailMessage" class="message-content"></div>
+                    </div>
+                    <div class="detail-group">
+                        <label>User</label>
+                        <span id="detailUser"></span>
+                    </div>
+                    <div class="detail-group">
+                        <label>IP Address</label>
+                        <span id="detailIp"></span>
+                    </div>
+                    <div class="detail-group">
+                        <label>User Agent</label>
+                        <span id="detailUserAgent"></span>
+                    </div>
+                    <div class="detail-group">
+                        <label>Context</label>
+                        <pre id="detailContext"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Export Logs</h2>
+                <button class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="exportForm">
+                <div class="form-group">
+                    <label for="exportFormat">Format</label>
+                    <select id="exportFormat" name="format" required>
+                        <option value="csv">CSV</option>
+                        <option value="json">JSON</option>
+                        <option value="txt">Text</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="exportFields">Fields to Export</label>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" name="fields" value="timestamp" checked>
+                            Timestamp
+                        </label>
+                        <label>
+                            <input type="checkbox" name="fields" value="level" checked>
+                            Level
+                        </label>
+                        <label>
+                            <input type="checkbox" name="fields" value="source" checked>
+                            Source
+                        </label>
+                        <label>
+                            <input type="checkbox" name="fields" value="message" checked>
+                            Message
+                        </label>
+                        <label>
+                            <input type="checkbox" name="fields" value="user" checked>
+                            User
+                        </label>
+                        <label>
+                            <input type="checkbox" name="fields" value="ip" checked>
+                            IP Address
+                        </label>
+                        <label>
+                            <input type="checkbox" name="fields" value="context" checked>
+                            Context
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelExportBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Export</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Clear Logs Confirmation Modal -->
+    <div class="modal" id="clearLogsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Clear Logs</h2>
+                <button class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to clear all logs? This action cannot be undone.</p>
+                <div class="form-group">
+                    <label for="clearLogsType">Log Type</label>
+                    <select id="clearLogsType" required>
+                        <option value="all">All Logs</option>
+                        <option value="activity">Activity Logs</option>
+                        <option value="error">Error Logs</option>
+                        <option value="api">API Logs</option>
+                        <option value="user">User Action Logs</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelClearBtn">Cancel</button>
+                <button class="btn-danger" id="confirmClearBtn">Clear Logs</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/admin/logs.js"></script>
+</body>
+</html> 

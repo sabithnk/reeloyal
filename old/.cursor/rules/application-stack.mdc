@@ -1,0 +1,362 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Application Stack - eMart V6.3 E-commerce Platform
+
+This document outlines the complete technology stack, dependencies, versions, and best practices for the eMart V6.3 unified e-commerce platform.
+
+## 🏗️ Technology Stack Overview
+
+### Backend Stack
+- **Framework**: Laravel 10.x (PHP 8.1+)
+- **Database**: MySQL 8.0+
+- **Cache**: Redis (optional), File cache (default)
+- **Queue**: Database queues
+- **Authentication**: JWT + Laravel Sanctum
+- **API Documentation**: L5-Swagger
+- **Testing**: PHPUnit 10.x
+
+### Frontend Stack
+- **Build Tool**: Vite 5.x
+- **HTTP Client**: Axios 1.6.4
+- **Styling**: CSS3 with responsive design
+- **JavaScript**: Vanilla JS + modern ES6+
+
+### Development Tools
+- **Package Manager**: Composer (PHP), NPM (Node.js)
+- **Code Quality**: Laravel Pint (PSR-12)
+- **Testing**: PHPUnit with Laravel testing helpers
+- **Version Control**: Git
+
+## 📦 Backend Dependencies (PHP/Composer)
+
+### Core Framework Dependencies
+
+```json
+{
+    "php": "^8.1",
+    "laravel/framework": "^10.10",
+    "laravel/sanctum": "^3.3",
+    "laravel/tinker": "^2.8"
+}
+```
+
+**Version Analysis:**
+- ✅ **PHP 8.1+**: Excellent choice - supports modern PHP features, performance improvements, and security updates
+- ✅ **Laravel 10.10**: Latest stable version with LTS support until August 2024
+- ✅ **Sanctum 3.3**: Current version for API authentication
+- ✅ **Tinker 2.8**: Latest version for interactive development
+
+### Authentication & Security
+
+```json
+{
+    "tymon/jwt-auth": "^2.0",
+    "spatie/laravel-permission": "^6.0"
+}
+```
+
+**Version Analysis:**
+- ✅ **JWT Auth 2.0**: Stable version for token-based authentication
+- ✅ **Laravel Permission 6.0**: Latest version with improved performance and features
+
+### Data Processing & Utilities
+
+```json
+{
+    "spatie/laravel-query-builder": "^5.0",
+    "spatie/laravel-fractal": "^6.0",
+    "league/fractal": "^0.20.0",
+    "intervention/image": "^2.7",
+    "maatwebsite/excel": "^3.1",
+    "barryvdh/laravel-dompdf": "^2.0"
+}
+```
+
+**Version Analysis:**
+- ✅ **Query Builder 5.0**: Latest version with improved performance
+- ✅ **Fractal 6.0**: Current version for API transformations
+- ✅ **Intervention Image 2.7**: Stable image manipulation library
+- ✅ **Excel 3.1**: Latest version for spreadsheet operations
+- ✅ **DOMPDF 2.0**: Current version for PDF generation
+
+### Monitoring & Logging
+
+```json
+{
+    "spatie/laravel-activitylog": "^4.0",
+    "spatie/laravel-backup": "^8.0"
+}
+```
+
+**Version Analysis:**
+- ✅ **Activity Log 4.0**: Latest version with improved performance
+- ✅ **Backup 8.0**: Current version with enhanced backup features
+
+### HTTP & External Services
+
+```json
+{
+    "guzzlehttp/guzzle": "^7.2",
+    "predis/predis": "^2.2"
+}
+```
+
+**Version Analysis:**
+- ✅ **Guzzle 7.2**: Latest version with improved HTTP client features
+- ✅ **Predis 2.2**: Current version for Redis connectivity
+
+### Development Dependencies
+
+```json
+{
+    "fakerphp/faker": "^1.9.1",
+    "laravel/pint": "^1.0",
+    "laravel/sail": "^1.18",
+    "mockery/mockery": "^1.4.4",
+    "nunomaduro/collision": "^7.0",
+    "phpunit/phpunit": "^10.1",
+    "spatie/laravel-ignition": "^2.0"
+}
+```
+
+**Version Analysis:**
+- ✅ **Faker 1.9.1**: Latest version for test data generation
+- ✅ **Laravel Pint 1.0**: Current version for code styling (PSR-12)
+- ✅ **Sail 1.18**: Latest version for Docker development environment
+- ✅ **PHPUnit 10.1**: Latest version with improved testing features
+- ✅ **Ignition 2.0**: Current version for error handling
+
+## 🎨 Frontend Dependencies (Node.js/NPM)
+
+### Build Tools
+
+```json
+{
+    "vite": "^5.0.0",
+    "laravel-vite-plugin": "^1.0.0",
+    "axios": "^1.6.4"
+}
+```
+
+**Version Analysis:**
+- ✅ **Vite 5.0**: Latest version with improved build performance
+- ✅ **Laravel Vite Plugin 1.0**: Current version for Laravel integration
+- ✅ **Axios 1.6.4**: Latest version with security updates
+
+## 🔧 Configuration Files
+
+### Vite Configuration (`vite.config.js`)
+```javascript
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/app.js'],
+            refresh: true,
+        }),
+    ],
+});
+```
+
+### PHPUnit Configuration (`phpunit.xml`)
+- Uses MySQL for testing (not SQLite)
+- Configured for Laravel testing environment
+- Includes Feature and Unit test suites
+
+### Editor Configuration (`.editorconfig`)
+- UTF-8 encoding
+- 4-space indentation
+- Unix line endings (LF)
+- PSR-12 compatible settings
+
+## 🚀 Environment Configuration
+
+### Production Environment Template
+- Comprehensive configuration for production deployment
+- Includes security settings, rate limiting, and performance optimizations
+- Supports multiple services (Redis, AWS, Pusher, etc.)
+
+### Key Environment Variables
+```env
+# Application
+APP_NAME="ReeLoyal API"
+APP_ENV=production
+APP_DEBUG=false
+
+# Database
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=3306
+
+# Authentication
+JWT_SECRET=YOUR_JWT_SECRET_HERE
+JWT_TTL=60
+JWT_REFRESH_TTL=20160
+
+# Security
+RATE_LIMIT_REQUESTS=60
+RATE_LIMIT_MINUTES=1
+API_THROTTLE_REQUESTS=100
+API_THROTTLE_MINUTES=1
+```
+
+## 📊 Version Compatibility Matrix
+
+| Component | Version | Status | Notes |
+|-----------|---------|--------|-------|
+| PHP | 8.1+ | ✅ Current | Excellent performance and features |
+| Laravel | 10.10 | ✅ Current | LTS until August 2024 |
+| MySQL | 8.0+ | ✅ Current | Latest stable features |
+| Redis | 6.0+ | ✅ Optional | For caching and queues |
+| Node.js | 16+ | ✅ Current | For Vite build process |
+| Composer | 2.0+ | ✅ Current | Latest package manager |
+
+## 🔒 Security Best Practices
+
+### Authentication
+- **JWT + Sanctum**: Dual authentication system
+- **Token TTL**: 60 minutes with refresh tokens
+- **Rate Limiting**: 60 requests/minute per IP
+- **API Throttling**: 100 requests/minute for API endpoints
+
+### Data Protection
+- **Encryption**: Laravel's built-in encryption
+- **Hashing**: Bcrypt for passwords
+- **CORS**: Properly configured for production domains
+- **Session Security**: Secure cookies, HTTP-only, SameSite
+
+### Environment Security
+- **Debug Mode**: Disabled in production
+- **Error Reporting**: Minimal in production
+- **Log Levels**: Error-only in production
+- **Database**: Strong passwords, limited user permissions
+
+## ⚡ Performance Optimizations
+
+### Caching Strategy
+- **File Cache**: Default driver for simple deployments
+- **Redis Cache**: Optional for high-performance needs
+- **Route Caching**: Enabled in production
+- **Config Caching**: Enabled in production
+- **View Caching**: Enabled in production
+
+### Database Optimization
+- **Indexes**: Proper indexing on frequently queried columns
+- **Query Optimization**: Using Spatie Query Builder
+- **Connection Pooling**: Configured for production load
+- **Migration Optimization**: Efficient database schema
+
+### Asset Optimization
+- **Vite Build**: Optimized asset compilation
+- **Code Splitting**: Automatic code splitting
+- **Tree Shaking**: Unused code elimination
+- **Minification**: CSS and JS minification
+
+## 🧪 Testing Strategy
+
+### Testing Framework
+- **PHPUnit 10.1**: Latest testing framework
+- **Laravel Testing**: Built-in testing helpers
+- **Faker**: Test data generation
+- **Mockery**: Mocking framework
+
+### Test Structure
+```
+backend/tests/
+├── Feature/          # Integration tests
+├── Unit/            # Unit tests
+├── Traits/          # Test helpers
+├── TestCase.php     # Base test class
+└── CreatesApplication.php
+```
+
+### Testing Best Practices
+- **Feature Tests**: Test complete user workflows
+- **Unit Tests**: Test individual components
+- **Database Testing**: Use database transactions
+- **Mocking**: Mock external services
+- **Coverage**: Aim for 80%+ code coverage
+
+## 📈 Monitoring & Logging
+
+### Activity Logging
+- **Spatie Activity Log**: Comprehensive activity tracking
+- **User Actions**: Track all user interactions
+- **Audit Trail**: Complete audit trail for compliance
+- **Performance Monitoring**: Track slow queries and operations
+
+### Error Handling
+- **Ignition**: Enhanced error pages in development
+- **Logging**: Structured logging with multiple channels
+- **Error Tracking**: Support for Sentry integration
+- **Health Checks**: Application health monitoring
+
+## 🔄 Deployment Strategy
+
+### Environment Management
+- **Multiple Environments**: Development, staging, production
+- **Environment Variables**: Secure configuration management
+- **Database Migrations**: Version-controlled schema changes
+- **Asset Compilation**: Optimized for production
+
+### Deployment Scripts
+- **cPanel Deployment**: Automated deployment scripts
+- **GitHub Integration**: CI/CD pipeline support
+- **Backup Strategy**: Automated database backups
+- **Rollback Capability**: Quick rollback procedures
+
+## 📚 Documentation Standards
+
+### API Documentation
+- **L5-Swagger**: Auto-generated API documentation
+- **OpenAPI 3.0**: Standard API specification
+- **Interactive Testing**: Swagger UI for API testing
+- **Version Control**: API versioning strategy
+
+### Code Documentation
+- **PHPDoc**: Comprehensive code documentation
+- **README Files**: Setup and usage instructions
+- **Deployment Guides**: Step-by-step deployment instructions
+- **Testing Guides**: Comprehensive testing documentation
+
+## 🎯 Development Workflow
+
+### Code Quality
+- **PSR-12 Standards**: Laravel Pint enforcement
+- **Type Hinting**: PHP 8.1 type declarations
+- **Static Analysis**: PHPStan integration ready
+- **Code Review**: Pull request workflow
+
+### Version Control
+- **Git Flow**: Feature branch workflow
+- **Commit Standards**: Conventional commit messages
+- **Branch Protection**: Main branch protection
+- **Release Tags**: Semantic versioning
+
+## 🔮 Future Considerations
+
+### Upgrade Path
+- **Laravel 11**: Plan for upgrade when available
+- **PHP 8.2+**: Consider upgrading for performance
+- **MySQL 8.1+**: Latest features and security
+- **Vite 6**: Future build tool improvements
+
+### Scalability
+- **Microservices**: Consider breaking into microservices
+- **API Gateway**: Implement API gateway for multiple services
+- **Load Balancing**: Horizontal scaling strategy
+- **CDN Integration**: Global content delivery
+
+### Security Enhancements
+- **2FA**: Two-factor authentication implementation
+- **OAuth**: Social login integration
+- **API Keys**: Enhanced API security
+- **Rate Limiting**: Advanced rate limiting strategies
+
+This stack provides a robust, scalable, and maintainable foundation for the eMart V6.3 e-commerce platform with modern best practices and security standards.
+

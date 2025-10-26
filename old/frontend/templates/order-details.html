@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details - Reeloyal eMart</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="/">Reeloyal eMart</a>
+            </div>
+            <div class="nav-links">
+                <a href="/stores">Stores</a>
+                <a href="/products">Products</a>
+                <a href="/cart">Cart</a>
+                <a href="/orders">Orders</a>
+                <a href="/login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="order-details-section">
+            <div class="order-header">
+                <h1>Order Details</h1>
+                <div class="order-meta">
+                    <span id="order-number"></span>
+                    <span id="order-date"></span>
+                    <span id="order-status"></span>
+                </div>
+            </div>
+
+            <div class="order-details-container">
+                <div class="order-info">
+                    <div class="info-section">
+                        <h2>Order Information</h2>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Order Number:</label>
+                                <span id="order-number-value"></span>
+                            </div>
+                            <div class="info-item">
+                                <label>Order Date:</label>
+                                <span id="order-date-value"></span>
+                            </div>
+                            <div class="info-item">
+                                <label>Status:</label>
+                                <span id="order-status-value"></span>
+                            </div>
+                            <div class="info-item">
+                                <label>Payment Status:</label>
+                                <span id="payment-status-value"></span>
+                            </div>
+                            <div class="info-item">
+                                <label>Payment Method:</label>
+                                <span id="payment-method-value"></span>
+                            </div>
+                            <div class="info-item">
+                                <label>Shipping Method:</label>
+                                <span id="shipping-method-value"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h2>Shipping Information</h2>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Name:</label>
+                                <span id="shipping-name"></span>
+                            </div>
+                            <div class="info-item">
+                                <label>Address:</label>
+                                <span id="shipping-address"></span>
+                            </div>
+                            <div class="info-item">
+                                <label>City:</label>
+                                <span id="shipping-city"></span>
+                            </div>
+                            <div class="info-item">
+                                <label>State:</label>
+                                <span id="shipping-state"></span>
+                            </div>
+                            <div class="info-item">
+                                <label>ZIP Code:</label>
+                                <span id="shipping-zip"></span>
+                            </div>
+                            <div class="info-item">
+                                <label>Phone:</label>
+                                <span id="shipping-phone"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h2>Store Information</h2>
+                        <div class="store-info">
+                            <img src="" alt="Store Logo" id="store-logo">
+                            <div class="store-details">
+                                <h3 id="store-name"></h3>
+                                <p id="store-address"></p>
+                                <p id="store-phone"></p>
+                                <p id="store-email"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-items">
+                    <h2>Order Items</h2>
+                    <div class="items-list" id="order-items">
+                        <!-- Order items will be loaded here -->
+                    </div>
+                    <div class="order-summary">
+                        <div class="summary-item">
+                            <span>Subtotal</span>
+                            <span id="order-subtotal"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Shipping</span>
+                            <span id="order-shipping"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Tax</span>
+                            <span id="order-tax"></span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Total</span>
+                            <span id="order-total"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-actions">
+                <button id="print-order" class="secondary-button">Print Order</button>
+                <button id="cancel-order" class="danger-button">Cancel Order</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Reeloyal eMart is your trusted online marketplace.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/terms">Terms</a></li>
+                    <li><a href="/privacy">Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@reeloyal.com</p>
+                <p>Phone: +1 234 567 890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Reeloyal eMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/order-details.js"></script>
+</body>
+</html> 

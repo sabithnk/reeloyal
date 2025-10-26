@@ -1,0 +1,128 @@
+# ===========================================
+# Laravel Production .gitignore
+# ReeLoyal API - Production Ready
+# ===========================================
+
+# ===========================================
+# ENVIRONMENT FILES
+# ===========================================
+# .env
+.env.backup
+.env.production
+.env.local
+.env.staging
+.env.testing
+
+# ===========================================
+# DEPENDENCIES
+# ===========================================
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+
+# ===========================================
+# STORAGE & CACHE
+# ===========================================
+/storage/*.key
+/storage/logs/*.log
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/app/public/*
+/bootstrap/cache/*
+
+# ===========================================
+# TESTING
+# ===========================================
+/.phpunit.cache
+.phpunit.result.cache
+/coverage
+/tests/coverage
+
+# ===========================================
+# DEVELOPMENT TOOLS
+# ===========================================
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.vscode
+*.sublime-project
+*.sublime-workspace
+
+# ===========================================
+# DOCKER & DEPLOYMENT
+# ===========================================
+/docker
+sail
+docker-compose.yml
+docker-compose.override.yml
+.dockerignore
+
+# ===========================================
+# BUILD & COMPILATION
+# ===========================================
+/public/mix-manifest.json
+/public/css
+/public/js
+/public/images
+/public/fonts
+
+# ===========================================
+# TEMPORARY FILES
+# ===========================================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===========================================
+# BACKUP FILES
+# ===========================================
+*.bak
+*.backup
+*.old
+*.orig
+
+# ===========================================
+# LOGS
+# ===========================================
+*.log
+logs/
+*.log.*
+
+# ===========================================
+# CUSTOM EXCLUSIONS FOR REELOYAL
+# ===========================================
+# Deployment scripts (keep only essential ones)
+deploy-to-cpanel.sh
+SSH_SETUP.md
+DEPLOYMENT_INSTRUCTIONS.md
+
+# Test files (not needed in production)
+run_comprehensive_tests.sh
+TEST_EXECUTION_GUIDE.md
+
+# Documentation (keep only API docs)
+# README.md (keep this)
+# API_DOCUMENTATION.md (keep this)
+
+# ===========================================
+# SECURITY
+# ===========================================
+# Never commit sensitive files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+config/secrets.php

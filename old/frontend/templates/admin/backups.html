@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backup Management - Reeloyal Admin</title>
+    <link rel="stylesheet" href="/css/admin/dashboard.css">
+    <link rel="stylesheet" href="/css/admin/backups.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="/images/logo.png" alt="Reeloyal Logo" class="logo">
+                <h2>Reeloyal</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="/admin/dashboard">
+                            <i class="fas fa-chart-line"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/users">
+                            <i class="fas fa-users"></i>
+                            Users
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/businesses">
+                            <i class="fas fa-building"></i>
+                            Businesses
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/wallets">
+                            <i class="fas fa-wallet"></i>
+                            Wallets
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/transactions">
+                            <i class="fas fa-exchange-alt"></i>
+                            Transactions
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/reports">
+                            <i class="fas fa-chart-bar"></i>
+                            Reports
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/settings">
+                            <i class="fas fa-cog"></i>
+                            Settings
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="/admin/backups">
+                            <i class="fas fa-database"></i>
+                            Backups
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/logs">
+                            <i class="fas fa-list"></i>
+                            System Logs
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/health">
+                            <i class="fas fa-heartbeat"></i>
+                            System Health
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <nav class="top-nav">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="user-menu">
+                    <span class="user-name">Admin User</span>
+                    <img src="/images/avatar.png" alt="User Avatar" class="avatar">
+                </div>
+            </nav>
+
+            <!-- Backup Content -->
+            <div class="backup-content">
+                <div class="page-header">
+                    <h1>Backup Management</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="createBackupBtn">
+                            <i class="fas fa-plus"></i> Create Backup
+                        </button>
+                        <button class="btn btn-secondary" id="scheduleBackupBtn">
+                            <i class="fas fa-clock"></i> Schedule Backup
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Backup Overview -->
+                <div class="backup-overview">
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Total Backups</h3>
+                            <div class="card-value" id="totalBackups">0</div>
+                            <div class="card-detail">Last 30 days</div>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-hdd"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Storage Used</h3>
+                            <div class="card-value" id="storageUsed">0 GB</div>
+                            <div class="card-detail">Of 100 GB total</div>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Last Backup</h3>
+                            <div class="card-value" id="lastBackup">Never</div>
+                            <div class="card-detail">Status: <span id="lastBackupStatus">-</span></div>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Next Scheduled</h3>
+                            <div class="card-value" id="nextBackup">-</div>
+                            <div class="card-detail">Status: <span id="scheduleStatus">Not scheduled</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backup Tabs -->
+                <div class="backup-tabs">
+                    <button class="tab-btn active" data-tab="history">Backup History</button>
+                    <button class="tab-btn" data-tab="schedules">Scheduled Backups</button>
+                    <button class="tab-btn" data-tab="restore">Restore Points</button>
+                    <button class="tab-btn" data-tab="storage">Storage Management</button>
+                </div>
+
+                <!-- Backup History -->
+                <div class="tab-content active" id="history">
+                    <div class="filters">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search backups...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="filter-group">
+                            <select id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="completed">Completed</option>
+                                <option value="failed">Failed</option>
+                                <option value="in_progress">In Progress</option>
+                            </select>
+                            <select id="typeFilter">
+                                <option value="">All Types</option>
+                                <option value="full">Full Backup</option>
+                                <option value="incremental">Incremental</option>
+                                <option value="differential">Differential</option>
+                            </select>
+                            <input type="date" id="dateFilter">
+                            <button class="btn btn-secondary" id="resetFilters">
+                                Reset Filters
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="backup-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Backup Name</th>
+                                    <th>Type</th>
+                                    <th>Size</th>
+                                    <th>Created</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="backupHistoryBody">
+                                <!-- Backup history rows will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <button class="btn btn-secondary" id="prevPage">Previous</button>
+                        <span id="pageInfo">Page 1 of 1</span>
+                        <button class="btn btn-secondary" id="nextPage">Next</button>
+                    </div>
+                </div>
+
+                <!-- Scheduled Backups -->
+                <div class="tab-content" id="schedules">
+                    <div class="schedules-list">
+                        <!-- Scheduled backups will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Restore Points -->
+                <div class="tab-content" id="restore">
+                    <div class="restore-points">
+                        <!-- Restore points will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Storage Management -->
+                <div class="tab-content" id="storage">
+                    <div class="storage-management">
+                        <!-- Storage management content will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Backup Modal -->
+    <div class="modal" id="createBackupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Backup</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="createBackupForm">
+                <div class="form-group">
+                    <label for="backupName">Backup Name</label>
+                    <input type="text" id="backupName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="backupType">Backup Type</label>
+                    <select id="backupType" name="type" required>
+                        <option value="full">Full Backup</option>
+                        <option value="incremental">Incremental</option>
+                        <option value="differential">Differential</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="backupDescription">Description</label>
+                    <textarea id="backupDescription" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Include in Backup</label>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" name="include_database" checked>
+                            Database
+                        </label>
+                        <label>
+                            <input type="checkbox" name="include_files" checked>
+                            Files
+                        </label>
+                        <label>
+                            <input type="checkbox" name="include_config" checked>
+                            Configuration
+                        </label>
+                        <label>
+                            <input type="checkbox" name="include_logs">
+                            Logs
+                        </label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Backup</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Schedule Backup Modal -->
+    <div class="modal" id="scheduleBackupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schedule Backup</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="scheduleBackupForm">
+                <div class="form-group">
+                    <label for="scheduleName">Schedule Name</label>
+                    <input type="text" id="scheduleName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="scheduleType">Backup Type</label>
+                    <select id="scheduleType" name="type" required>
+                        <option value="full">Full Backup</option>
+                        <option value="incremental">Incremental</option>
+                        <option value="differential">Differential</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="scheduleFrequency">Frequency</label>
+                    <select id="scheduleFrequency" name="frequency" required>
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="scheduleTime">Time</label>
+                    <input type="time" id="scheduleTime" name="time" required>
+                </div>
+                <div class="form-group">
+                    <label for="retentionPeriod">Retention Period (days)</label>
+                    <input type="number" id="retentionPeriod" name="retention" min="1" max="365" value="30" required>
+                </div>
+                <div class="form-group">
+                    <label>Include in Backup</label>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" name="include_database" checked>
+                            Database
+                        </label>
+                        <label>
+                            <input type="checkbox" name="include_files" checked>
+                            Files
+                        </label>
+                        <label>
+                            <input type="checkbox" name="include_config" checked>
+                            Configuration
+                        </label>
+                        <label>
+                            <input type="checkbox" name="include_logs">
+                            Logs
+                        </label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Schedule Backup</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Restore Modal -->
+    <div class="modal" id="restoreModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Restore Backup</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="restoreForm">
+                <div class="form-group">
+                    <label>Restore Options</label>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" name="restore_database" checked>
+                            Database
+                        </label>
+                        <label>
+                            <input type="checkbox" name="restore_files" checked>
+                            Files
+                        </label>
+                        <label>
+                            <input type="checkbox" name="restore_config" checked>
+                            Configuration
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="restorePoint">Restore Point</label>
+                    <select id="restorePoint" name="restore_point" required>
+                        <!-- Restore points will be populated here -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="restoreDescription">Restore Description</label>
+                    <textarea id="restoreDescription" name="description" rows="3" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Restore Backup</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/admin/backups.js"></script>
+</body>
+</html> 

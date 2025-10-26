@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category - eMart</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="/">eMart</a>
+            </div>
+            <div class="nav-links">
+                <a href="/stores">Stores</a>
+                <a href="/products">Products</a>
+                <a href="/cart">Cart</a>
+                <a href="/orders">Orders</a>
+                <a href="/login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="category-page">
+        <div class="category-header">
+            <div class="category-info">
+                <img id="category-image" src="" alt="Category Image">
+                <div class="category-details">
+                    <h1 id="category-name"></h1>
+                    <p id="category-description"></p>
+                </div>
+            </div>
+            <div class="category-actions">
+                <div class="search-sort">
+                    <input type="text" id="search-box" placeholder="Search in category...">
+                    <select id="sort-by">
+                        <option value="newest">Newest</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="rating">Rating</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-content">
+            <aside class="filters-sidebar">
+                <div class="filter-group">
+                    <h3>Price Range</h3>
+                    <div class="price-range">
+                        <input type="number" id="min-price" placeholder="Min">
+                        <span>to</span>
+                        <input type="number" id="max-price" placeholder="Max">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <h3>Rating</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="radio" name="rating" value="5">
+                            <span>5 ★ & Up</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="rating" value="4">
+                            <span>4 ★ & Up</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="rating" value="3">
+                            <span>3 ★ & Up</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="rating" value="2">
+                            <span>2 ★ & Up</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="rating" value="1">
+                            <span>1 ★ & Up</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="category-products">
+                <div id="products-grid" class="product-grid">
+                    <!-- Products will be dynamically populated by category.js -->
+                </div>
+
+                <div id="pagination" class="pagination">
+                    <!-- Pagination will be dynamically populated by category.js -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>eMart is your one-stop marketplace for all your shopping needs.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/terms">Terms & Conditions</a></li>
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@emart.com</p>
+                <p>Phone: (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 eMart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/category.js"></script>
+</body>
+</html> 

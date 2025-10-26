@@ -1,0 +1,311 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Project Structure - eMart V6.3 E-commerce Platform
+
+This document outlines the complete directory structure and important files for the eMart V6.3 unified e-commerce platform.
+
+## 🏗️ Overall Architecture
+
+The project follows a multi-tier architecture with:
+- **Backend**: Laravel PHP API
+- **Frontend**: HTML5/CSS3/JavaScript web interface
+- **Mobile**: Flutter applications (referenced in README but not in current workspace)
+- **Scripts**: Deployment and utility scripts
+
+## 📁 Root Directory Structure
+
+```
+reeloyal_new/
+├── .cursor/                    # Cursor IDE configuration
+│   └── rules/                  # Cursor rules and guidelines
+├── backend/                    # Laravel PHP Backend (Main API)
+├── frontend/                   # HTML/CSS/JS Frontend
+├── scripts/                    # Deployment and utility scripts
+├── vendor/                     # Composer dependencies
+├── composer.json              # Root composer configuration
+├── README.md                  # Main project documentation
+└── COMPREHENSIVE_TESTING_SUMMARY.md
+```
+
+## 🚀 Backend Structure (Laravel)
+
+### Core Application (`backend/`)
+
+```
+backend/
+├── app/                        # Application logic
+│   ├── Console/               # Artisan commands
+│   ├── Events/                # Event classes
+│   ├── Exceptions/            # Custom exception handlers
+│   ├── Exports/               # Data export classes
+│   ├── Http/                  # HTTP layer
+│   │   ├── Controllers/       # Controller classes
+│   │   │   ├── Admin/         # Admin-specific controllers
+│   │   │   ├── Api/           # API controllers
+│   │   │   └── Gamification/  # Gamification controllers
+│   │   ├── Middleware/        # Custom middleware
+│   │   ├── Requests/          # Form request validation
+│   │   └── Resources/         # API resource classes
+│   ├── Jobs/                  # Queue jobs
+│   ├── Listeners/             # Event listeners
+│   ├── Mail/                  # Mail classes
+│   ├── Models/                # Eloquent models (100+ models)
+│   ├── Notifications/         # Notification classes
+│   ├── Observers/             # Model observers
+│   ├── Policies/              # Authorization policies
+│   ├── Providers/             # Service providers
+│   ├── Services/              # Business logic services
+│   ├── Traits/                # Reusable traits
+│   └── WebSocket/             # WebSocket handlers
+├── bootstrap/                  # Framework bootstrap files
+├── config/                     # Configuration files
+│   ├── app.php                # Application configuration
+│   ├── auth.php               # Authentication configuration
+│   ├── database.php           # Database configuration
+│   ├── jwt.php                # JWT configuration
+│   ├── l5-swagger.php         # API documentation
+│   └── ...                    # Other config files
+├── database/                   # Database files
+│   ├── migrations/            # Database migrations
+│   ├── seeders/               # Database seeders
+│   └── factories/             # Model factories
+├── public/                     # Public assets
+├── resources/                  # Frontend resources
+│   ├── css/                   # Stylesheets
+│   ├── js/                    # JavaScript files
+│   └── views/                 # Blade templates
+├── routes/                     # Route definitions
+│   ├── api.php                # Main API routes (1429 lines)
+│   ├── web.php                # Web routes (364 lines)
+│   ├── admin.php              # Admin routes (221 lines)
+│   ├── mobile-api.php         # Mobile API routes (278 lines)
+│   ├── admin-api.php          # Admin API routes
+│   ├── api_customer_mobile.php # Customer mobile API
+│   ├── api_mobile.php         # Mobile API routes
+│   ├── gamification.php       # Gamification routes
+│   ├── channels.php           # Broadcasting channels
+│   └── console.php            # Console routes
+├── storage/                    # File storage
+├── tests/                      # Test files
+│   ├── Feature/               # Feature tests
+│   ├── Unit/                  # Unit tests
+│   └── Traits/                # Test traits
+├── vendor/                     # Composer dependencies
+├── .env files                  # Environment configurations
+├── artisan                     # Laravel command-line tool
+├── composer.json              # PHP dependencies
+├── package.json               # Node.js dependencies
+├── phpunit.xml                # PHPUnit configuration
+├── vite.config.js             # Vite configuration
+└── Documentation files         # API docs, deployment guides
+```
+
+### Key Backend Files
+
+#### Configuration Files
+- `backend/config/app.php` - Main application configuration
+- `backend/config/database.php` - Database settings
+- `backend/config/auth.php` - Authentication configuration
+- `backend/config/jwt.php` - JWT token configuration
+- `backend/config/l5-swagger.php` - API documentation setup
+
+#### Route Files
+- `backend/routes/api.php` - Main API endpoints (1429 lines)
+- `backend/routes/web.php` - Web routes (364 lines)
+- `backend/routes/admin.php` - Admin panel routes (221 lines)
+- `backend/routes/mobile-api.php` - Mobile app API (278 lines)
+
+#### Documentation
+- `backend/API_DOCUMENTATION.md` - Complete API documentation
+- `backend/README.md` - Backend setup instructions
+- `backend/DEPLOYMENT_INSTRUCTIONS.md` - Deployment guide
+- `backend/TEST_EXECUTION_GUIDE.md` - Testing instructions
+
+#### Deployment Scripts
+- `backend/deploy-to-cpanel.sh` - cPanel deployment script
+- `backend/setup-cpanel.sh` - cPanel setup script
+- `backend/prepare-for-github.sh` - GitHub preparation script
+- `backend/run_comprehensive_tests.sh` - Test execution script
+
+## 🎨 Frontend Structure
+
+```
+frontend/
+├── templates/                  # HTML templates
+│   ├── admin/                 # Admin panel templates
+│   ├── index.html             # Homepage template
+│   ├── login.html             # Login page
+│   ├── product.html           # Product details
+│   ├── cart.html              # Shopping cart
+│   ├── checkout.html          # Checkout process
+│   ├── orders.html            # Order management
+│   ├── store.html             # Store listing
+│   ├── category.html          # Category pages
+│   ├── search.html            # Search results
+│   ├── reviews.html           # Product reviews
+│   ├── wishlist.html          # User wishlist
+│   ├── notifications.html     # Notification center
+│   ├── coupons.html           # Coupon management
+│   └── shipping.html          # Shipping information
+├── css/                        # Stylesheets
+├── js/                         # JavaScript files
+├── views/                      # Additional view files
+└── assets/                     # Static assets
+```
+
+## 🔧 Scripts Directory
+
+```
+scripts/
+├── backup.sh                   # Database backup script
+└── restore.sh                  # Database restore script
+```
+
+## 📋 Important Models (Backend/app/Models/)
+
+### Core Business Models
+- `User.php` - User management
+- `Business.php` - Business profiles (635 lines)
+- `Customer.php` - Customer management
+- `Product.php` - Product catalog
+- `Order.php` - Order management
+- `Payment.php` - Payment processing
+
+### E-commerce Models
+- `Category.php` - Product categories
+- `Review.php` - Product reviews
+- `Wishlist.php` - User wishlists
+- `Coupon.php` - Discount coupons
+- `Shipping.php` - Shipping methods
+
+### Financial Models
+- `Wallet.php` - User wallets
+- `WalletTransaction.php` - Wallet transactions
+- `PayoutRequest.php` - Payout management
+- `CommissionRate.php` - Commission settings
+- `FinancialLedger.php` - Financial tracking
+
+### Gamification Models
+- `Badge.php` - Achievement badges
+- `Leaderboard.php` - Competition leaderboards
+- `LuckyDraw.php` - Lucky draw events
+- `ReferralProgram.php` - Referral system
+- `UserBadge.php` - User achievements
+
+### CRM Models
+- `Lead.php` - Lead management
+- `LeadInteraction.php` - Lead interactions
+- `LeadTask.php` - Lead tasks
+- `CrmWorkflow.php` - CRM workflows
+- `Appointment.php` - Appointment scheduling
+
+### Event Models
+- `Event.php` - Event management
+- `EventRegistration.php` - Event registrations
+- `EventTicketTier.php` - Ticket pricing
+- `EventType.php` - Event categories
+
+### Communication Models
+- `Conversation.php` - Messaging system
+- `Message.php` - Individual messages
+- `Notification.php` - System notifications
+
+## 🎯 Key Controllers (Backend/app/Http/Controllers/)
+
+### API Controllers
+- `Api/` - Main API controllers
+- `Admin/` - Admin panel controllers
+- `Gamification/` - Gamification features
+
+### Core Controllers
+- `ProductController.php` - Product management
+- `OrderController.php` - Order processing
+- `PaymentController.php` - Payment handling
+- `UserController.php` - User management
+- `AnalyticsController.php` - Analytics and reporting
+
+## 🔐 Security & Authentication
+
+- JWT-based authentication
+- Role-based access control (RBAC)
+- Permission-based authorization
+- API rate limiting
+- CORS configuration
+
+## 📊 Database Structure
+
+- MySQL database
+- Comprehensive migrations in `backend/database/migrations/`
+- Seeders for initial data in `backend/database/seeders/`
+- Model factories for testing in `backend/database/factories/`
+
+## 🧪 Testing Structure
+
+```
+backend/tests/
+├── Feature/                    # Feature tests
+├── Unit/                       # Unit tests
+├── Traits/                     # Test traits
+├── TestCase.php               # Base test case
+└── CreatesApplication.php     # Application factory
+```
+
+## 🚀 Deployment & Configuration
+
+### Environment Files
+- `backend/env.txt` - Environment template
+- `backend/env-corrected.txt` - Corrected environment
+- `backend/env-production-template.txt` - Production template
+
+### Deployment Guides
+- `backend/CPANEL_SETUP_GUIDE.md` - cPanel setup
+- `backend/SSH_SETUP.md` - SSH configuration
+- `backend/DEPLOYMENT_INSTRUCTIONS.md` - General deployment
+
+## 📝 Development Guidelines
+
+1. **Backend Development**:
+   - Follow Laravel conventions
+   - Use proper model relationships
+   - Implement API resources for responses
+   - Add comprehensive tests
+
+2. **Frontend Development**:
+   - Use semantic HTML5
+   - Implement responsive design
+   - Follow JavaScript best practices
+   - Maintain consistent styling
+
+3. **API Development**:
+   - Use RESTful conventions
+   - Implement proper validation
+   - Add comprehensive documentation
+   - Handle errors gracefully
+
+4. **Database Design**:
+   - Use proper relationships
+   - Implement indexes for performance
+   - Follow naming conventions
+   - Add proper constraints
+
+## 🔍 File Naming Conventions
+
+- **Controllers**: PascalCase with "Controller" suffix
+- **Models**: PascalCase, singular form
+- **Migrations**: snake_case with timestamp prefix
+- **Routes**: kebab-case for URLs
+- **Views**: kebab-case with .blade.php extension
+- **Config**: kebab-case with .php extension
+
+## 📚 Documentation
+
+- API documentation in `backend/API_DOCUMENTATION.md`
+- Setup instructions in `backend/README.md`
+- Deployment guides in various .md files
+- Test execution guide in `backend/TEST_EXECUTION_GUIDE.md`
+
+This structure supports a comprehensive e-commerce platform with advanced features including gamification, CRM, event management, and multi-platform support.
+
